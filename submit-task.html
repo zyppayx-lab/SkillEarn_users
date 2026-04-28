@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Submit Task Proof - SkillEarn</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#f8fafc;
+color:#0f172a;
+}
+
+.top{
+background:#2563eb;
+color:#fff;
+padding:22px;
+}
+
+.container{
+max-width:850px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#fff;
+padding:24px;
+border-radius:18px;
+box-shadow:0 10px 25px rgba(0,0,0,.05);
+margin-bottom:18px;
+}
+
+input,
+textarea,
+select{
+width:100%;
+padding:14px;
+border:1px solid #cbd5e1;
+border-radius:12px;
+margin-top:10px;
+margin-bottom:14px;
+font-size:15px;
+}
+
+textarea{
+min-height:140px;
+resize:vertical;
+}
+
+button,
+.btn{
+display:block;
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:#2563eb;
+color:#fff;
+font-weight:700;
+cursor:pointer;
+text-decoration:none;
+text-align:center;
+}
+
+.btn.gray{
+background:#64748b;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+.msg{
+margin-top:12px;
+font-weight:700;
+text-align:center;
+}
+
+.small{
+font-size:14px;
+color:#64748b;
+}
+
+.loader{
+position:fixed;
+inset:0;
+background:rgba(15,23,42,.45);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:99;
+}
+
+.spin{
+width:56px;
+height:56px;
+border:6px solid #fff;
+border-top:6px solid #2563eb;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg);}
+}
+
+.nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#fff;
+border-top:1px solid #e5e7eb;
+display:none;
+grid-template-columns:repeat(4,1fr);
+}
+
+.nav a{
+text-align:center;
+padding:14px;
+text-decoration:none;
+color:#2563eb;
+font-weight:700;
+}
+
+@media(max-width:768px){
+.grid{
+grid-template-columns:1fr;
+}
+
+.nav{
+display:grid;
+}
+
+body{
+padding-bottom:70px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+<div class="spin"></div>
+</div>
+
+<div class="top">
+<div class="container">
+<h1>Submit Task Proof</h1>
+<p style="color:#dbeafe;">Upload evidence after completing task</p>
+</div>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Proof Submission Form</h2>
+
+<label>Task ID</label>
+<input type="text" id="taskId" placeholder="Enter Task ID">
+
+<label>Proof Type</label>
+<select id="proofType">
+<option value="screenshot">Screenshot</option>
+<option value="link">Link</option>
+<option value="text">Text Proof</option>
+</select>
+
+<label>Proof Link / Screenshot URL</label>
+<input type="text" id="proofLink" placeholder="Paste proof link">
+
+<label>Additional Notes</label>
+<textarea id="notes" placeholder="Explain what you completed..."></textarea>
+
+<button onclick="submitProof()">
+Submit Proof
+</button>
+
+<div class="msg" id="msg"></div>
+
+</div>
+
+<div class="grid">
+<a href="tasks.html" class="btn gray">Back To Tasks</a>
+<a href="user-dashboard.html" class="btn">Dashboard</a>
+</div>
+
+</div>
+
+<div class="nav">
+<a href="user-dashboard.html">Home</a>
+<a href="tasks.html">Tasks</a>
+<a href="wallet.html">Wallet</a>
+<a href="profile.html">Profile</a>
+</div>
+
+<script>
+const BASE_URL="https://skillearn.onrender.com";
+const loader=document.getElementById("loader");
+const msg=document.getElementById("msg");
+
+function showLoader(){
+loader.style.display="flex";
+}
+
+function hideLoader(){
+loader.style.display="none";
+}
+
+function notice(text,color="#ef4444"){
+msg.style.color=color;
+msg.innerText=text;
+}
+
+async function submitProof(){
+
+const taskId=document.getElementById("taskId").value.trim();
+const proofType=document.getElementById("proofType").value;
+const proofLink=document.getElementById("proofLink").value.trim();
+const notes=document.getElementById("notes").value.trim();
+
+if(!taskId || !proofLink){
+notice("Task ID and proof required");
+return;
+}
+
+showLoader();
+
+try{
+
+/* Connect your backend endpoint later */
+
+await new Promise(r=>setTimeout(r,1200));
+
+notice("Proof submitted successfully","#16a34a");
+
+document.getElementById("taskId").value="";
+document.getElementById("proofLink").value="";
+document.getElementById("notes").value="";
+
+}catch(err){
+notice("Submission failed");
+}
+
+hideLoader();
+}
+</script>
+
+</body>
+</html>

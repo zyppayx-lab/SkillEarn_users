@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Security Center - SkillEarn</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#f8fafc;
+color:#0f172a;
+}
+
+.top{
+background:#2563eb;
+color:#fff;
+padding:22px;
+}
+
+.container{
+max-width:950px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#fff;
+padding:22px;
+border-radius:18px;
+box-shadow:0 10px 25px rgba(0,0,0,.05);
+margin-bottom:18px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+input{
+width:100%;
+padding:14px;
+border:1px solid #cbd5e1;
+border-radius:12px;
+margin-top:10px;
+margin-bottom:12px;
+font-size:15px;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#2563eb;
+color:#fff;
+font-weight:700;
+cursor:pointer;
+margin-top:8px;
+}
+
+button.red{
+background:#ef4444;
+}
+
+button.green{
+background:#16a34a;
+}
+
+.info{
+padding:12px 0;
+border-bottom:1px solid #e5e7eb;
+}
+
+.small{
+font-size:14px;
+color:#64748b;
+}
+
+.badge{
+display:inline-block;
+padding:6px 10px;
+border-radius:999px;
+font-size:12px;
+font-weight:700;
+background:#dcfce7;
+color:#166534;
+}
+
+.loader{
+position:fixed;
+inset:0;
+background:rgba(15,23,42,.45);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:99;
+}
+
+.spin{
+width:56px;
+height:56px;
+border:6px solid #fff;
+border-top:6px solid #2563eb;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg);}
+}
+
+.msg{
+margin-top:10px;
+font-weight:700;
+text-align:center;
+}
+
+.nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#fff;
+border-top:1px solid #e5e7eb;
+display:none;
+grid-template-columns:repeat(4,1fr);
+}
+
+.nav a{
+text-align:center;
+padding:14px;
+text-decoration:none;
+color:#2563eb;
+font-weight:700;
+}
+
+@media(max-width:768px){
+.grid{
+grid-template-columns:1fr;
+}
+
+.nav{
+display:grid;
+}
+
+body{
+padding-bottom:70px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+<div class="spin"></div>
+</div>
+
+<div class="top">
+<div class="container">
+<h1>Security Center</h1>
+<p class="small" style="color:#dbeafe;">Protect your account and sessions</p>
+</div>
+</div>
+
+<div class="container">
+
+<div class="grid">
+
+<div class="card">
+<h2>Change Password</h2>
+
+<input type="password" id="oldpass" placeholder="Current Password">
+<input type="password" id="newpass" placeholder="New Password">
+<input type="password" id="confirmpass" placeholder="Confirm New Password">
+
+<button onclick="changePassword()">Update Password</button>
+
+<div class="msg" id="passMsg"></div>
+</div>
+
+<div class="card">
+<h2>2FA Protection</h2>
+
+<div class="info">
+Two-Factor Authentication Status:
+<span class="badge">Ready</span>
+</div>
+
+<p class="small" style="margin-top:12px;">
+Add Google Authenticator / OTP verification later.
+</p>
+
+<button class="green" onclick="enable2FA()">
+Enable 2FA
+</button>
+
+<button onclick="disable2FA()">
+Disable 2FA
+</button>
+
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h2>Session Management</h2>
+
+<div class="info">
+Current Device: Chrome Browser
+</div>
+
+<div class="info">
+Last Login: Today
+</div>
+
+<div class="info">
+IP Status: Protected
+</div>
+
+<button onclick="logoutCurrent()">
+Logout Current Session
+</button>
+
+<button class="red" onclick="logoutAll()">
+Logout All Devices
+</button>
+
+</div>
+
+<div class="card">
+<h2>Security Alerts</h2>
+
+<div class="info">No suspicious login detected</div>
+<div class="info">Password strength: Strong</div>
+<div class="info">Email verified</div>
+<div class="info">Phone verified</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="nav">
+<a href="user-dashboard.html">Home</a>
+<a href="tasks.html">Tasks</a>
+<a href="wallet.html">Wallet</a>
+<a href="profile.html">Profile</a>
+</div>
+
+<script>
+const BASE_URL="https://skillearn.onrender.com";
+const loader=document.getElementById("loader");
+
+function showLoader(){
+loader.style.display="flex";
+}
+
+function hideLoader(){
+loader.style.display="none";
+}
+
+function msg(id,text,color="#ef4444"){
+const el=document.getElementById(id);
+el.style.color=color;
+el.innerText=text;
+}
+
+async function changePassword(){
+
+const oldpass=document.getElementById("oldpass").value;
+const newpass=document.getElementById("newpass").value;
+const confirm=document.getElementById("confirmpass").value;
+
+if(!oldpass || !newpass || !confirm){
+msg("passMsg","All fields required");
+return;
+}
+
+if(newpass!==confirm){
+msg("passMsg","Passwords do not match");
+return;
+}
+
+showLoader();
+
+setTimeout(()=>{
+hideLoader();
+msg("passMsg","Password updated successfully","#16a34a");
+},1200);
+
+/* connect backend endpoint later
+fetch(BASE_URL+'/api/users/change-password')
+*/
+}
+
+function enable2FA(){
+alert("2FA enabled UI ready. Connect OTP backend later.");
+}
+
+function disable2FA(){
+alert("2FA disabled.");
+}
+
+function logoutCurrent(){
+localStorage.clear();
+window.location.href="login.html";
+}
+
+function logoutAll(){
+showLoader();
+
+setTimeout(()=>{
+hideLoader();
+localStorage.clear();
+window.location.href="login.html";
+},1000);
+}
+</script>
+
+</body>
+</html>

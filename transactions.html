@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Transactions - SkillEarn</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#f8fafc;
+color:#0f172a;
+}
+
+.top{
+background:#2563eb;
+color:#fff;
+padding:22px;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#fff;
+padding:24px;
+border-radius:18px;
+box-shadow:0 10px 25px rgba(0,0,0,.05);
+margin-bottom:18px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
+.num{
+font-size:28px;
+font-weight:800;
+color:#2563eb;
+margin-top:8px;
+}
+
+.small{
+font-size:14px;
+color:#64748b;
+}
+
+.filters{
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:14px;
+margin-top:10px;
+}
+
+select,input{
+width:100%;
+padding:13px;
+border:1px solid #cbd5e1;
+border-radius:12px;
+font-size:15px;
+}
+
+.table{
+width:100%;
+border-collapse:collapse;
+margin-top:14px;
+}
+
+.table th,
+.table td{
+padding:14px;
+text-align:left;
+border-bottom:1px solid #e5e7eb;
+font-size:14px;
+}
+
+.badge{
+padding:6px 10px;
+border-radius:999px;
+font-size:12px;
+font-weight:700;
+display:inline-block;
+}
+
+.green{
+background:#dcfce7;
+color:#166534;
+}
+
+.red{
+background:#fee2e2;
+color:#991b1b;
+}
+
+.blue{
+background:#dbeafe;
+color:#1d4ed8;
+}
+
+.loader{
+position:fixed;
+inset:0;
+background:rgba(15,23,42,.45);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:99;
+}
+
+.spin{
+width:56px;
+height:56px;
+border:6px solid #fff;
+border-top:6px solid #2563eb;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg);}
+}
+
+.nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#fff;
+border-top:1px solid #e5e7eb;
+display:none;
+grid-template-columns:repeat(4,1fr);
+}
+
+.nav a{
+text-align:center;
+padding:14px;
+text-decoration:none;
+color:#2563eb;
+font-weight:700;
+}
+
+@media(max-width:900px){
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.filters{
+grid-template-columns:1fr;
+}
+
+.table{
+display:block;
+overflow-x:auto;
+white-space:nowrap;
+}
+
+.nav{
+display:grid;
+}
+
+body{
+padding-bottom:70px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+<div class="spin"></div>
+</div>
+
+<div class="top">
+<div class="container">
+<h1>Transactions</h1>
+<p style="color:#dbeafe;">Wallet history, earnings & withdrawals</p>
+</div>
+</div>
+
+<div class="container">
+
+<div class="grid">
+
+<div class="card">
+<h3>Total Earnings</h3>
+<div class="num">₦0.00</div>
+<div class="small">Completed task rewards</div>
+</div>
+
+<div class="card">
+<h3>Total Withdrawals</h3>
+<div class="num">₦0.00</div>
+<div class="small">All processed withdrawals</div>
+</div>
+
+<div class="card">
+<h3>Escrow Releases</h3>
+<div class="num">₦0.00</div>
+<div class="small">Released secure payments</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Filter History</h2>
+
+<div class="filters">
+
+<select id="type">
+<option value="">All Types</option>
+<option value="earning">Earnings</option>
+<option value="withdrawal">Withdrawals</option>
+<option value="escrow">Escrow</option>
+</select>
+
+<select id="status">
+<option value="">All Status</option>
+<option value="success">Success</option>
+<option value="pending">Pending</option>
+<option value="failed">Failed</option>
+</select>
+
+<input type="date" id="date">
+
+</div>
+
+<table class="table">
+
+<thead>
+<tr>
+<th>Date</th>
+<th>Reference</th>
+<th>Type</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="history">
+
+<tr>
+<td>Today</td>
+<td>ESCROW-1001</td>
+<td>Escrow Release</td>
+<td>₦2,000</td>
+<td><span class="badge green">Success</span></td>
+</tr>
+
+<tr>
+<td>Yesterday</td>
+<td>WD-34567</td>
+<td>Withdrawal</td>
+<td>₦5,000</td>
+<td><span class="badge blue">Pending</span></td>
+</tr>
+
+<tr>
+<td>2 days ago</td>
+<td>EARN-2222</td>
+<td>Earning</td>
+<td>₦1,500</td>
+<td><span class="badge green">Success</span></td>
+</tr>
+
+<tr>
+<td>3 days ago</td>
+<td>WD-8888</td>
+<td>Withdrawal</td>
+<td>₦3,000</td>
+<td><span class="badge red">Failed</span></td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="nav">
+<a href="user-dashboard.html">Home</a>
+<a href="tasks.html">Tasks</a>
+<a href="wallet.html">Wallet</a>
+<a href="profile.html">Profile</a>
+</div>
+
+<script>
+const loader=document.getElementById("loader");
+
+setTimeout(()=>{
+loader.style.display="none";
+},700);
+
+/* Backend Ready Example:
+fetch('https://skillearn.onrender.com/api/users/transactions')
+*/
+</script>
+
+</body>
+</html>

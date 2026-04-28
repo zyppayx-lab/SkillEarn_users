@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Profile - SkillEarn</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#f8fafc;
+color:#0f172a;
+}
+
+.top{
+background:#2563eb;
+color:#fff;
+padding:22px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#fff;
+padding:22px;
+border-radius:18px;
+box-shadow:0 10px 25px rgba(0,0,0,.05);
+margin-bottom:18px;
+}
+
+h1,h2,h3{
+margin-bottom:10px;
+}
+
+.info{
+padding:12px 0;
+border-bottom:1px solid #e5e7eb;
+}
+
+.label{
+font-size:13px;
+color:#64748b;
+margin-bottom:4px;
+}
+
+.value{
+font-size:16px;
+font-weight:700;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+.btn{
+display:block;
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#2563eb;
+color:#fff;
+font-weight:700;
+cursor:pointer;
+margin-top:12px;
+}
+
+.btn.red{
+background:#ef4444;
+}
+
+.badge{
+display:inline-block;
+padding:6px 10px;
+border-radius:999px;
+background:#dcfce7;
+color:#166534;
+font-size:12px;
+font-weight:700;
+}
+
+.small{
+font-size:14px;
+color:#64748b;
+}
+
+.loader{
+position:fixed;
+inset:0;
+background:rgba(15,23,42,.45);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:99;
+}
+
+.spin{
+width:56px;
+height:56px;
+border:6px solid #fff;
+border-top:6px solid #2563eb;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg);}
+}
+
+.nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#fff;
+border-top:1px solid #e5e7eb;
+display:none;
+grid-template-columns:repeat(4,1fr);
+}
+
+.nav a{
+text-align:center;
+padding:14px;
+text-decoration:none;
+color:#2563eb;
+font-weight:700;
+}
+
+@media(max-width:768px){
+.grid{
+grid-template-columns:1fr;
+}
+
+.nav{
+display:grid;
+}
+
+body{
+padding-bottom:70px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+<div class="spin"></div>
+</div>
+
+<div class="top">
+<div class="container">
+<h1>My Profile</h1>
+<p class="small" style="color:#dbeafe;">Manage account settings & security</p>
+</div>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h2>Account Details</h2>
+
+<div class="info">
+<div class="label">Full Name</div>
+<div class="value" id="name">User Name</div>
+</div>
+
+<div class="info">
+<div class="label">Email Address</div>
+<div class="value" id="email">user@email.com</div>
+</div>
+
+<div class="info">
+<div class="label">Phone Number</div>
+<div class="value" id="phone">Not Set</div>
+</div>
+
+<div class="info">
+<div class="label">Role</div>
+<div class="value">User</div>
+</div>
+
+<div class="info">
+<div class="label">Verification</div>
+<div class="value">
+<span class="badge">Verified</span>
+</div>
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Settings</h3>
+
+<button class="btn" onclick="editProfile()">
+Edit Profile
+</button>
+
+<button class="btn" onclick="changePassword()">
+Change Password
+</button>
+
+<button class="btn" onclick="notifications()">
+Notifications
+</button>
+</div>
+
+<div class="card">
+<h3>Security</h3>
+
+<button class="btn" onclick="securityCenter()">
+Security Center
+</button>
+
+<button class="btn" onclick="logoutAll()">
+Logout All Devices
+</button>
+
+<button class="btn red" onclick="logout()">
+Logout
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="nav">
+<a href="user-dashboard.html">Home</a>
+<a href="tasks.html">Tasks</a>
+<a href="wallet.html">Wallet</a>
+<a href="profile.html">Profile</a>
+</div>
+
+<script>
+const loader=document.getElementById("loader");
+
+setTimeout(()=>{
+loader.style.display="none";
+},600);
+
+document.getElementById("name").innerText=
+localStorage.getItem("name") || "User Name";
+
+document.getElementById("email").innerText=
+localStorage.getItem("email") || "user@email.com";
+
+document.getElementById("phone").innerText=
+localStorage.getItem("phone") || "Not Set";
+
+function editProfile(){
+alert("Edit profile page can be connected next.");
+}
+
+function changePassword(){
+window.location.href="security.html";
+}
+
+function notifications(){
+alert("Notification settings coming next.");
+}
+
+function securityCenter(){
+window.location.href="security.html";
+}
+
+function logoutAll(){
+alert("All sessions logged out.");
+}
+
+function logout(){
+localStorage.clear();
+window.location.href="login.html";
+}
+</script>
+
+</body>
+</html>
